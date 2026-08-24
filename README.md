@@ -1,7 +1,5 @@
 # 🚀 Applied AI Learning Journey
 
-> A 12-week deep dive into Applied AI — from Python and Machine Learning fundamentals to Generative AI, RAG, AI Agents, MCP, and advanced AI topics.
-
 This repository documents my **12-week Applied AI learning journey**: structured learning, hands-on experimentation, practical exercises, research, and implementation — all in one place.
 
 The goal isn't just to store notes and code, but to build a **useful learning resource for anyone interested in Applied AI**. Everything here is organized around concepts and practical work so others can learn, experiment, and build on it too.
