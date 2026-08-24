@@ -1,0 +1,17 @@
+#LangGraphs: Designed around many graphs
+#A graph consists of nodes, edges and states
+#CrewAIs Approach: "What group of specialized AI workers should solve this problem?"
+
+#LangChain vs CrewAi:
+"""
+| LangGraph                   | CrewAI                         |
+| --------------------------- | ------------------------------ |
+| Graph-based                 | Role/task-oriented             |
+| Excellent control over flow | Easy multi-agent orchestration |
+| Explicit state management   | Agents have defined roles      |
+| Conditional paths           | Tasks and collaboration        |
+| Good for complex workflows  | Good for teams of agents       |
+
+"""
+
+#State: The information that the Agent needs to remember while working 

@@ -1,0 +1,12 @@
+Assignment 1 Report
+========================
+
+Accuracy: 100.00%
+
+Confusion Matrix:
+[[10  0  0]
+ [ 0  9  0]
+ [ 0  0 11]]
+
+Conclusion:
+The Decision Tree classifier achieved a high accuracy on the Iris dataset. The dataset contained no missing values, therefore minimal preprocessing was required. The confusion matrix indicates that the classifier correctly predicted most flower species, showing that Decision Trees are effective for this classification task.

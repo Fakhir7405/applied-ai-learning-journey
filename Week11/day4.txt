@@ -1,0 +1,7 @@
+Concept of Multi Agents:
+A multi-agent system uses multiple specialized agents instead of asking one agent to do everything.
+
+#Handoff:- when one agent transfers its responsibility to the other
+-> thats when permission boundaries come in actually
+
+#Guardrails: constraint on the AI like input validation , allowed tool restriction etc

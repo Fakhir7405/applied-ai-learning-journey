@@ -1,0 +1,35 @@
+#Production Concern:
+our normal workflow was user -> llm -> mcp client -> mcp server -> students.json
+but what happens if an error occurs after the server thing?? now what happened?? did json went missing? did llm call the wrong tool?
+
+For observability we do:
+                 MCP SERVER
+                     │
+          ┌──────────┼──────────┐
+          ↓          ↓          ↓
+       Logging     Evals     Validation
+          │          │          │
+          ↓          ↓          ↓
+       Errors     Accuracy     Safety
+          │
+          ↓
+      Monitoring
+
+
+Stdout = MCP Protocols
+Stderr = logs
+
+In production system, you typically collect token usage , cost, throughput , error rate etc
+
+Now comes evals:
+An Eval is an automated way of checking whether your machine is working correctly
+
+Safety and Permissions:
+Right now our server is read-only . It Cant delete or edit or create or execute
+Imagine an Ai invoking deletion !! Thats why we should follow the following principle:
+"Give an agent only the minimum capabilities it actually needs."
+
+MCP tools can also affect agent cost.
+
+For latency optimization; database, cache , indexed queries, pagination or streaming should be used
+

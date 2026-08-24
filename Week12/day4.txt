@@ -1,0 +1,6 @@
+RAG gives an agent knowledge whereas MCP gives an agent capabilities.
+Agents decide what to do.
+LLM performs reasoning/generation
+
+Multi agent extension concepts
+

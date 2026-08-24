@@ -1,0 +1,37 @@
+What makes an AI agent?
+An agent is basically an LLM connected to tools, memory and a loop that allows it to decide what to do next.
+
+The four components:-
+LLM (reasoning engine)
+tools (allow the agent to interact with external system like calculator , api , db etc)
+memory -> can be short or long . Long term memory is always stored externally such as Db, vector db, file or memory store
+Loop 
+
+Agent vs Workflow
+-> Workflow is preplanned
+-> Agent decides dynamically
+
+One common agent pattern is ReAct = Reason + ReAct
+Another is Planning.
+
+The core architecture can be represented as:
+
+while True:
+
+    response = llm(messages, tools)
+
+    if response.contains_tool_call():
+
+        tool_name = response.tool_name
+        arguments = response.arguments
+
+        result = execute_tool(
+            tool_name,
+            arguments
+        )
+
+        messages.append(result)
+
+    else:
+
+        return response.text

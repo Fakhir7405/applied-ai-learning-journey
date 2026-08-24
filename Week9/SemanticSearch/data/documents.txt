@@ -1,0 +1,73 @@
+# Artificial Intelligence and Machine Learning Knowledge Base
+
+Artificial Intelligence (AI) is a field of computer science focused on creating systems that can perform tasks that normally require human intelligence. These tasks include learning, reasoning, problem solving, understanding language, recognizing images, and making decisions.
+
+Machine Learning (ML) is a subset of artificial intelligence. Instead of explicitly programming every rule, machine learning algorithms learn patterns from data and use those patterns to make predictions or decisions. Machine learning is commonly divided into supervised learning, unsupervised learning, and reinforcement learning.
+
+Supervised learning uses labeled training data. Each training example contains input features and a known target value. The model learns the relationship between the inputs and the target so that it can make predictions on previously unseen data. Common supervised learning algorithms include linear regression, logistic regression, decision trees, support vector machines, and neural networks.
+
+Unsupervised learning works with data that does not have predefined labels. The objective is often to discover hidden structures, groups, or patterns in the data. Clustering and dimensionality reduction are common examples of unsupervised learning. K-Means is one of the most widely used clustering algorithms.
+
+K-Means clustering divides observations into a predefined number of clusters called K. The algorithm assigns each observation to the nearest cluster centroid and then repeatedly updates the centroids until the assignments stabilize or a stopping condition is reached. K-Means is commonly used for customer segmentation, document grouping, anomaly exploration, and exploratory data analysis.
+
+Dimensionality reduction is the process of representing data using fewer features while attempting to preserve important information. Principal Component Analysis (PCA) is a popular dimensionality reduction technique. PCA transforms the original features into a smaller set of principal components that capture as much variance in the data as possible.
+
+Deep Learning is a specialized area of machine learning based on artificial neural networks with multiple layers. Deep neural networks can automatically learn increasingly complex representations from raw data. Deep learning is widely used in computer vision, natural language processing, speech recognition, recommendation systems, and generative AI.
+
+A neural network consists of interconnected computational units called neurons. A typical neural network contains an input layer, one or more hidden layers, and an output layer. During training, the network adjusts its weights to reduce the difference between its predictions and the expected outputs.
+
+Natural Language Processing (NLP) is the field of AI concerned with processing and understanding human language. NLP applications include sentiment analysis, machine translation, text classification, named entity recognition, question answering, summarization, and chatbots.
+
+Large Language Models (LLMs) are machine learning models trained on large collections of text. They can generate, summarize, classify, translate, and reason about natural language. Modern LLM applications commonly use APIs or locally hosted models.
+
+Embeddings are numerical vector representations of text, images, or other data. An embedding model converts an input such as a sentence into a vector containing numerical values. Similar pieces of information generally have vectors that are close together in the embedding space.
+
+Semantic search uses embeddings to find information based on meaning rather than exact keyword matching. For example, a semantic search system may understand that "How can I get money back?" and "What is the refund policy?" are related even though they use different words.
+
+Vector databases are systems designed to store and efficiently search vector representations. Examples include FAISS, Pinecone, and Milvus. Vector databases are widely used in semantic search, recommendation systems, retrieval-augmented generation, and other AI applications.
+
+FAISS, which stands for Facebook AI Similarity Search, is a library for efficient similarity search and clustering of dense vectors. FAISS can create an index containing embeddings and retrieve vectors that are most similar to a query vector. It is commonly used for local vector search applications and prototypes.
+
+Pinecone is a managed vector database designed for production AI applications. It provides vector storage and similarity search through a cloud service. Pinecone can be useful when an application needs a scalable and remotely accessible vector database.
+
+Milvus is an open-source vector database designed for large-scale similarity search. It supports different indexing and retrieval techniques and is commonly used for applications involving large collections of embeddings.
+
+Retrieval-Augmented Generation (RAG) is an architecture that combines information retrieval with large language models. A RAG system first retrieves relevant information from an external knowledge source and then provides that information to an LLM as context for generating an answer.
+
+A typical RAG pipeline contains two major stages: indexing and retrieval-generation. During indexing, documents are loaded, divided into chunks, converted into embeddings, and stored in a vector database. During retrieval-generation, a user's question is converted into an embedding, relevant chunks are retrieved, and those chunks are provided to an LLM.
+
+Document chunking is the process of dividing large documents into smaller pieces before creating embeddings. Chunking is important because an entire document may be too large or too broad to retrieve effectively. Good chunking helps preserve meaningful context while keeping individual retrieval units manageable.
+
+The retrieval stage of a RAG system searches the vector database for documents or chunks that are semantically similar to the user's query. The system usually retrieves the top K results, where K represents the number of pieces of context passed to the language model.
+
+The generation stage of RAG sends the user's question together with the retrieved context to an LLM. The model uses the retrieved information to formulate an answer. A well-designed RAG prompt can instruct the model to answer only from the provided context and state when the required information is unavailable.
+
+Grounding means connecting an AI-generated response to reliable external information. In a RAG system, retrieved documents provide evidence that helps the LLM produce answers based on the application's knowledge base instead of relying only on information learned during model training.
+
+Hallucination occurs when an AI model generates information that is unsupported, incorrect, or fabricated. RAG can help reduce hallucination by supplying relevant source information, although retrieval quality and prompt design remain important.
+
+Fine-tuning and RAG solve different problems. Fine-tuning changes a model's behavior by training it further on a specialized dataset. RAG does not normally change the model's parameters; instead, it provides external information during inference. RAG is particularly useful when the knowledge changes frequently or comes from private documents.
+
+Generative AI refers to artificial intelligence systems capable of producing new content such as text, images, audio, video, or code. Large language models are a major category of generative AI systems.
+
+Prompt engineering is the practice of designing instructions and input context to guide an AI model toward a desired output. Effective prompts can specify the task, provide context, define constraints, request a particular format, and provide examples.
+
+Few-shot prompting provides a model with a small number of examples before asking it to perform a task. The examples demonstrate the expected input-output relationship and can help guide the model's behavior.
+
+Structured output means requiring an AI model to return information in a predefined format, such as JSON. Structured outputs are useful when the model's response needs to be consumed programmatically by another part of a software system.
+
+A hybrid AI system can combine local machine learning models with cloud-based language models. For example, a local classifier can perform a fast classification task while an external LLM handles explanation or natural-language generation.
+
+AI pipelines often contain multiple specialized components rather than relying on a single model. One component may retrieve information, another may classify it, and another may generate a natural-language response. This modular approach makes AI systems easier to test, replace, and improve.
+
+A document question-answering system allows users to ask natural-language questions about a collection of documents. A typical implementation combines document loading, chunking, embeddings, vector search, retrieval, prompt construction, and an LLM.
+
+Semantic search and RAG are related but are not identical. Semantic search focuses on finding relevant information, while RAG adds a generation step in which an LLM uses the retrieved information to produce a natural-language response.
+
+The quality of a RAG system depends on multiple factors, including document quality, chunking strategy, embedding model, vector database, retrieval settings, prompt design, and language-model quality. Improving only the language model does not necessarily solve poor retrieval.
+
+Common applications of RAG include enterprise knowledge assistants, customer-support systems, document analysis tools, educational assistants, legal-document search, research assistants, technical documentation assistants, and internal company chatbots.
+
+A production RAG system may include additional components such as metadata filtering, hybrid keyword and vector search, reranking models, query rewriting, citation generation, caching, monitoring, and retrieval evaluation.
+
+The overall goal of a RAG system is to combine the strengths of retrieval systems and language models. Retrieval provides relevant external knowledge, while the language model provides natural-language understanding and generation.

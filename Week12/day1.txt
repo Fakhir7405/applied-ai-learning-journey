@@ -1,0 +1,49 @@
+Model Context Protocol (MCP):
+MCP is an open protocol that allows the AI to connect to the external sources and tools
+MCP is not an AI model or agent framework rather its a standardized communication layer
+
+3 major concepts:
+- Host ( the ai application the user interacts with)
+- Client (component inside the host that communicates with an MCP server)
+- Server (exposes capabilities)
+
+The Mcp servers provide 3 major ways to expose functionality/context:-
+Tools (Allow the model to do something)      --> DO
+Resources (represents context/data that can be read)    --> READ
+Prompts (reusable user controlled prompt templates exposed by the server)  --> ASK
+
+Architecture:
+                              USER
+                                │
+                                ▼
+                    ┌─────────────────────┐
+                    │     AI HOST         │
+                    │   Claude Desktop    │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │     MCP CLIENT      │
+                    └──────────┬──────────┘
+                               │
+                         MCP Protocol
+                         (stdio locally)
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │     MCP SERVER      │
+                    │       Bookshop      │
+                    └──────────┬──────────┘
+                               │
+                ┌──────────────┼──────────────┐
+                │              │              │
+                ▼              ▼              ▼
+             TOOLS         RESOURCES       PROMPTS
+                │              │              │
+         search_books     bookshop://     recommend_books
+                            catalog
+                │              │              │
+                └──────────────┼──────────────┘
+                               ▼
+                       Application Logic
+                         / Book Catalog
